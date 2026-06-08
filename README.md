@@ -113,13 +113,13 @@ La placa principal mide 150 × 150 mm, tiene 4 capas y 857 componentes, todos SM
 
 ---
 
-**Vista 3D desde arriba**
+**Vista 2D del layout**
 
 <p align="center">
-  <img src="pictures/pcb_main_rtx.png" width="700" alt="Render 3D de la placa, vista superior"/>
+  <img src="pictures/NLTL_real.png" width="700" alt="Vista 2D del layout de la placa principal: cobre, pads y vías"/>
 </p>
 
-*La placa completamente montada. En los bordes izquierdo y derecho están los conectores SMA de RF, puertos de entrada y salida de la cadena 1D. La cadena 1D serpentea por la parte superior: 63 varactores BB814 espalda con espalda alternados con inductores air-core bobinados a mano (componentes cilíndricos marrones). En la parte inferior está el cluster 2D hexagonal de 37 nodos, una malla regular de inductores LQW18AN331J 0603 y varactores BB814. El integrado grande en el centro-derecha es el ADC AD9220 (10 MSPS, 12 bits); el Raspberry Pi Pico 2 W ocupa la esquina superior derecha.*
+*Layout de la placa tal como sale del editor PCB. La zona superior muestra la cadena 1D: las filas horizontales de pads pequeños son los varactores BB814, y los pads más separados con huella rectangular son los inductores air-core. La zona inferior izquierda es el cluster 2D hexagonal de 37 nodos. En el lado derecho se distinguen las huellas del ADC AD9220 (QFP de 44 pines) y del Raspberry Pi Pico 2 W. Los pads de mayor tamaño en los bordes izquierdo y derecho corresponden a los siete conectores SMA.*
 
 ---
 
@@ -153,19 +153,29 @@ La placa principal mide 150 × 150 mm, tiene 4 capas y 857 componentes, todos SM
 
 ---
 
+**Render 3D ensamblado**
+
+<p align="center">
+  <img src="pictures/pcb_main_rtx.png" width="700" alt="Render 3D de la placa completamente montada, vista superior"/>
+</p>
+
+*La placa completamente montada. En los bordes izquierdo y derecho están los conectores SMA de RF, puertos de entrada y salida de la cadena 1D. La cadena 1D serpentea por la parte superior: 63 varactores BB814 espalda con espalda alternados con inductores air-core bobinados a mano (componentes cilíndricos marrones). En la parte inferior está el cluster 2D hexagonal de 37 nodos, una malla regular de inductores LQW18AN331J 0603 y varactores BB814. El integrado grande en el centro-derecha es el ADC AD9220 (10 MSPS, 12 bits); el Raspberry Pi Pico 2 W ocupa la esquina superior derecha.*
+
+---
+
 ### Placa mezzanine (NLTL_Mezz)
 
 La mezzanine es una placa hija de 60 × 50 mm que se conecta al conector J_MEZZ de la placa principal. Solo es necesaria para los experimentos Kerr (K2-K5); el resto se ejecuta con la mezzanine desconectada y los shunts puestos.
 
 ---
 
-**Mezzanine, render 3D**
+**Mezzanine, vista 2D del layout**
 
 <p align="center">
-  <img src="pictures/pcb_mezz_rtx.png" width="560" alt="Render 3D de la mezzanine, 60x50 mm, 53 componentes"/>
+  <img src="pictures/mezz_real.png" width="560" alt="Vista 2D del layout de la mezzanine: cobre, pads y vías"/>
 </p>
 
-*La mezzanine genera el bias sinusoidal rotante a 6 fases y 25 MHz. El Raspberry Pi Pico 2 W envía 3 salidas PIO a 25 MHz (0°, 60°, 120°). Tres etapas de filtro RC paso-bajo (los arrays de condensadores y resistencias de bajo valor visibles en filas) convierten las ondas cuadradas en sinusoides; tres redes de inversión pasivas generan las fases complementarias desfasadas 180°. El resultado son seis salidas de bias a 0°/60°/120°/180°/240°/300°, un campo rotante que arrastra la distribución de velocidades del cluster 2D.*
+*Layout de la mezzanine. Las tres hileras horizontales de pads son los tres canales de filtro RC paso-bajo. El conector de 14 pines en el borde inferior es J_MATE, por el que llegan la alimentación y las entradas PIO desde el Pico. El bus de 6 pads en el borde derecho son las salidas de bias rotante hacia J_MEZZ de la placa principal.*
 
 ---
 
@@ -176,6 +186,16 @@ La mezzanine es una placa hija de 60 × 50 mm que se conecta al conector J_MEZZ 
 </p>
 
 *Vista de la capa de cobre superior mostrando los tres canales de filtro en bandas horizontales paralelas. El conector de borde J_MATE (izquierda) lleva alimentación (+3V3, +8V, GND) y las 3 entradas PIO desde el Pico. El bus de salida de 6 líneas (borde derecho) se conecta a J_MEZZ en la placa principal. El par de operacionales (U_OA1/U_OA2) proporciona VREF tamponada y control de amplitud de las líneas de bias.*
+
+---
+
+**Mezzanine, render 3D ensamblado**
+
+<p align="center">
+  <img src="pictures/pcb_mezz_rtx.png" width="560" alt="Render 3D de la mezzanine completamente montada, 60x50 mm"/>
+</p>
+
+*La mezzanine genera el bias sinusoidal rotante a 6 fases y 25 MHz. El Raspberry Pi Pico 2 W envía 3 salidas PIO a 25 MHz (0°, 60°, 120°). Tres etapas de filtro RC paso-bajo convierten las ondas cuadradas en sinusoides; tres redes de inversión pasivas generan las fases complementarias desfasadas 180°. El resultado son seis salidas de bias a 0°/60°/120°/180°/240°/300°, un campo rotante que arrastra la distribución de velocidades del cluster 2D.*
 
 ---
 
