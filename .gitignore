@@ -1,0 +1,141 @@
+# ─────────────────────────────────────────────────────────────
+#  NLTL_Lite — .gitignore
+#  Mantiene fuera del repositorio los artefactos transitorios,
+#  los scripts de generación y la basura de build / sistema.
+# ─────────────────────────────────────────────────────────────
+
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+venv/
+env/
+ENV/
+
+# ── KiCad: backups, locks, autosave, caches ───────────────────
+*-bak
+*.bak
+*.bak_*
+*-backups/
+*-backups.zip
+fp-info-cache
+*.kicad_prl
+~*.lck
+*.lck
+_autosave-*
+*.pre_fix_*
+*.000
+
+# ── KiCad / fabricación: intermedios regenerables ─────────────
+#  (Gerbers/CPL/BOM finales SÍ se versionan; esto es scratch)
+*.dsn
+*.ses
+*.frb
+*.rules
+DRC.rpt
+pos_check.csv
+drc_*.json
+DRC.json
+production
+# BOM/netlist crudos generados por los build scripts (los jlc_* sí se versionan)
+pcb_design/pcb_*.csv
+
+# ── LTspice: netlists y salidas generadas en runtime (scratch) ──
+*.raw
+*.op.raw
+*.cir
+*.log
+*.fft
+sims/_smoke/
+
+# ── Simulación: cache NPZ regenerable (la reconstruyen los sims) ──
+data/cache/
+
+# ── Scripts de generación y asistencia del PCB ────────────────
+#  La placa (.kicad_pcb/.kicad_sch), gerbers, CPL y BOM quedan en el
+#  repo; los generadores y scripts de asistencia de ruteo se mantienen aparte.
+bom.py
+pcb_design/pcb_netlist.py
+pcb_design/pcb_kicad_template.txt
+pcb_design/kicad/build_kicad.py
+pcb_design/kicad/build_mezzanine.py
+pcb_design/kicad/export_jlc.py
+pcb_design/kicad/setup_netclasses.py
+pcb_design/kicad/check_placement.py
+pcb_design/kicad/check_overlaps.py
+pcb_design/kicad/check_rf_routing.py
+pcb_design/kicad/README.md
+pcb_design/kicad/inject_ses.py
+pcb_design/kicad/inject_ses_mezz.py
+pcb_design/kicad/assist_route.py
+pcb_design/kicad/silk_cleanup.py
+pcb_design/kicad/silk_declutter.py
+pcb_design/kicad/stitch_gnd.py
+pcb_design/kicad/clear_signal_pours.py
+pcb_design/kicad/lock_all.py
+pcb_design/kicad/fix_edge_clearance.py
+pcb_design/kicad/_parse_board.py
+pcb_design/kicad/_gen_guide.py
+
+# ── KiCad / fabricación: archivos de salida generados ─────────
+pcb_design/kicad/production/
+pcb_design/kicad/pictures/
+DRC.json
+
+# ── Scratch de análisis B4/BHL (el resultado vive en viz_B4.py) ──
+sims/04_bhl/sim_B4.py
+sims/04_bhl/sweep_dcr_real.py
+sims/04_bhl/check_dcr_real.py
+sims/04_bhl/improve_bhl.py
+sims/04_bhl/improve_bhl_honest.py
+sims/04_bhl/_diag_b4_gamma.py
+sims/04_bhl/_gen_cache_b4_honest.py
+
+# ── Modelos SPICE (LTspice, uso local; los sims Python no los cargan) ──
+models/
+
+# ── Logs de herramientas externas ─────────────────────────────
+logs/
+
+# ── Documentos de proceso interno / guías dirigidas al usuario ──
+#  Los docs públicos son README.md, EXPERIMENTOS_Y_RESULTADOS.md,
+#  docs/AUDITORIA_*.md, docs/VALIDEZ_*.md y pcb_design/GUIA_MONTAJE.md.
+pcb_design/KICAD_PRODUCCION.md
+pcb_design/MANUAL_FINAL.md
+docs/archive/
+
+# ── Salidas scratch de B4 (las figuras buenas son B4_sci_*.png) ──
+data/figuras/sci/B4/B4_sweep_dcr_real.csv
+data/figuras/sci/B4/B4_sweep_dcr_real.png
+data/figuras/sci/B4/B4_bhl_honest.csv
+data/figuras/sci/B4/B4_bhl_honest.png
+
+# ── Figuras: solo el subset del showcase se versiona ──────────
+#  showcase.html referencia, por experimento: <ID>_3p_real_es.gif +
+#  <ID>_sci_es.png + (donde hay) <ID>_3d_es.gif. El resto (modos
+#  cent/nopart, velocidad amp, idioma en) son ~1.3 GB regenerables.
+data/figuras/ped/*/*
+!data/figuras/ped/*/*_3p_real_es.gif
+data/figuras/sci/*/*
+!data/figuras/sci/*/*_sci_es.png
+data/figuras/3d/*/*
+!data/figuras/3d/*/*_3d_es.gif
+
+# ── Sistema operativo / editores ──────────────────────────────
+.claude
+.DS_Store
+.AppleDouble
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

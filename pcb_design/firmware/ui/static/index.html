@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NLTL_Lite — Control</title>
+<link rel="stylesheet" href="/style.css">
+<!-- uPlot servido localmente: copiar uPlot.iife.min.js + uPlot.min.css a /static/ -->
+<link rel="stylesheet" href="/uPlot.min.css">
+</head>
+<body>
+<header>
+  <h1>NLTL_Lite <span id="pcb"></span></h1>
+  <div id="status"></div>
+</header>
+
+<main>
+  <section id="experiment-panel">
+    <h2>Experimento</h2>
+    <select id="exp-select"></select>
+    <p id="exp-desc"></p>
+    <h3>Parámetros</h3>
+    <form id="params-form"></form>
+    <button id="run-btn">Run</button>
+    <span id="run-status"></span>
+  </section>
+
+  <section id="bias-panel">
+    <h2>Bias (DC)</h2>
+    <div id="bias-controls"></div>
+    <div>
+      <button data-preset="uniform">Uniforme 2V</button>
+      <button data-preset="schwarzschild">Schwarzschild</button>
+    </div>
+  </section>
+
+  <section id="results-panel">
+    <h2>Resultado</h2>
+    <pre id="result-summary"></pre>
+    <div id="plot" style="width:100%;height:380px"></div>
+    <h3>Métricas</h3>
+    <pre id="metrics-json"></pre>
+  </section>
+
+  <section id="runs-panel">
+    <h2>Historial</h2>
+    <ul id="runs-list"></ul>
+  </section>
+</main>
+
+<script src="/uPlot.iife.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
